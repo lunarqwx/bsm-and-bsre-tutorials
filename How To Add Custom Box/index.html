@@ -1,0 +1,43 @@
+<DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Custom Box</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/x-icon" href="../shion.ico">
+    </head>
+    <body>
+      <h1>Custom Box Tutorial</h1>
+      <p><b>1.</b> Go to:</p>
+      <pre class="hacc-box">Classes/Commands/Client/LogicPurchaseOfferCommand.py</pre>
+      <p><b>2.</b> Add this under the brawl box code:</p>
+      <pre class="hacc-box">     player_data["delivery_items"] = {
+     'Boxes': []
+     }
+     box = {
+     'Type': 0, # dont touch this as it will be changed later
+     'Items': [] # put in here what will be in the box by default like coins
+     }
+     box['Type'] = 20 # type 1 will do a custom box animation, if u want a normal one then 10 is brawl box, 11 is mega, 12 is big and 13 is omegabox. Do 20 if you just want to see every reward togheter or do 100 to skip animation and final screen
+     rewards = [2, 24, 7, 12] # this are the possible rewards, those being token doublers: 2, power points: 24, coins: 7 and star points: 12, add 10 if u want gems too
+     for x in range(random.randint(1,3)): # the 1, 3 means how many times this action can be repeted, this adds a random amount of items
+         item = {'Amount': random.randint(3, 10), 'DataRef': [0, 0],  'RewardID': random.choice(rewards)} # this chooses a random reward of random amount
+         box['Items'].append(item) # finally it adds the reward to the box, from now dont touch anything cuz its all about saving
+     player_data["delivery_items"]['Boxes'].append(box)
+     db_instance.updatePlayerData(player_data, calling_instance)
+     fields["Socket"] = calling_instance.client
+     fields["Command"] = {"ID": 203}
+     fields["PlayerID"] = calling_instance.player.ID
+     Messaging.sendMessage(24111, fields, cryptoInit)
+      </pre>
+      <p><b>3.</b> Now in the OHD add an offer and you are done! Be sure to connect the code to the offer.</p>
+
+      <p>Article made by <a href="https://discordapp.com/users/974312101231349760">Hallo</a></p>
+      <script src="site.js"></script>
+      <p>Join our Discord server for more help and support: <a href="https://dsc.gg/BTElements">https://dsc.gg/BTElements</a></p>
+    </body>
+</html>
